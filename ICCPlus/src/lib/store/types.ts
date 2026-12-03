@@ -360,7 +360,9 @@ export type Styling = {[key: string]: any} & filterStyling & textStyling & objec
 export type MoreReq = {
     operator?: string,
     type?: string,
+    cmpType?: number,
     id?: string,
+    selTargets?: string[],
     points?: number,
     priority?: number
 };
@@ -389,7 +391,9 @@ export type Requireds = {
     selRows?: string[],
     more?: MoreReq[],
     customTextIsOn?: boolean,
-    customText?: string
+    customText?: string,
+    cmpType?: number,
+    selTargets?: string[],
 };
 export type Discount = {
     id: string,
@@ -408,6 +412,7 @@ export type Discount = {
     consolidate: boolean,
     hideValue: boolean,
     hideIcon: boolean,
+    showOrig: boolean,
 };
 export type Score = {
     [key: string]: any,
@@ -437,6 +442,7 @@ export type Score = {
     discountAfterText?: string,
     discountScore?: number,
     discountScoreCal?: number,
+    discountShowOrigScore?: boolean,
     isChangeDiscount?: boolean,
     discountNum?: number,
     tmpDisScore?: number,
@@ -511,6 +517,7 @@ export type ChoiceFunc = {
     useDiscountCount?: boolean,
     discountCount?: number,
     countPerSelection?: boolean,
+    showOrigScore?: boolean,
     numDiscountChoices?: number,
     appliedDisChoices?: string[],
     duplicateRow?: boolean,
@@ -637,6 +644,7 @@ export type ChoiceFunc = {
     isCountDisabled?: boolean,
     deselectWhenNoAddon?: boolean,
     showDebugTitle?: boolean,
+    hideScoreUpdate?: boolean,
 };
 export type BaseAddon = {
     [key: string]: any;
@@ -1261,4 +1269,20 @@ export type LastPages = {
     globalReq: number,
     pSave: number,
     vSave: number
+}
+export type PendingForcedSelection  = {
+    controller: AbortController,
+    completed: number,
+    task: Promise<void>,
+}
+export type PendingForcedDeselect = {
+    controller: AbortController,
+    completed: number,
+    task: Promise<void>,
+    requested?: number,
+    selectionCompleted?: number,
+}
+export type ImageExportFailure = {
+    url: string,
+    reason: string,
 }

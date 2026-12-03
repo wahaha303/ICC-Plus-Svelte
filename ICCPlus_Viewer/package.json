@@ -1,7 +1,7 @@
 {
   "name": "iccplus_viewer",
   "private": true,
-  "version": "2.10.17",
+  "version": "2.11.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -22,7 +22,7 @@
     "@vitejs/plugin-legacy": "^8.2.3",
     "core-js": "^3.51.0",
     "smui-theme": "^9.0.6",
-    "svelte-check": "^4.3.1",
+    "svelte-check": "^4.7.9",
     "terser": "^5.51.2",
     "typescript": "5.9.3",
     "vite": "^8.3.5"
@@ -48,14 +48,14 @@
     "@smui/top-app-bar": "^9.0.6",
     "abortcontroller-polyfill": "^1.7.8",
     "bootstrap": "^5.3.8",
-    "cropperjs": "1.7.0",
+    "cropperjs": "1.6.2",
     "dompurify": "^3.4.17",
     "html-to-image": "^1.11.13",
     "patch-package": "^8.0.1",
     "propper": "^1.0.4",
     "resize-observer-polyfill": "^1.5.1",
     "ress": "^6.0.0",
-    "svelte": "^5.57.2",
+    "svelte": "^5.60.0",
     "svelte-material-ui": "^9.0.6",
     "whatwg-fetch": "^3.6.20",
     "zod": "^4.6.7"

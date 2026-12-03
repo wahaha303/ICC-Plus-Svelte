@@ -155,6 +155,7 @@
     import Switch from '@smui/switch';
     import { app, addonImageStyling } from '$lib/store/store.svelte';
     import type { Choice, Row, Styling, addonImageStyling as StyleType, RowDesignGroup, ObjectDesignGroup } from '$lib/store/types';
+    import { onMount } from 'svelte';
 
     let { open, onclose, data }: { open: boolean; onclose: () => void; data?: Row | Choice | RowDesignGroup | ObjectDesignGroup } = $props();
     const borderStyles = ['solid', 'dotted', 'dashed', 'double', 'groove', 'ridge', 'inset', 'outset', 'hidden'];
@@ -174,7 +175,7 @@
         value: "none",
         text: "None: The replaced content is not resized"
     }];
-    let styling = $state<Styling>(typeof data !== 'undefined' ? data.styling || addonImageStyling : app.styling);
+    let styling = $state<Styling>(app.styling);
     let isTransparent = $state(false);
     let dialogStyle = $derived(isTransparent ? 'opacity: 0.2' : '');
     let borderRadiusSuffix = $derived.by(() => {
@@ -182,4 +183,10 @@
         else return '%';
     });
     let isDisabled = $derived(typeof data === 'undefined' ? !styling.useAddonImage : !data.privateAddonImageIsOn);
+
+    onMount(() => {
+        if (typeof data !== 'undefined') {
+            styling = data.styling || addonImageStyling;
+        }
+    });
 </script>

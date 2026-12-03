@@ -95,7 +95,8 @@
     import DlgCommon from '$lib/creator/DlgCommon.svelte';
     import IconButton from '@smui/icon-button';
     import { Wrapper } from '$lib/custom/tooltip';
-	import { app, categoryMap, lastPages } from '$lib/store/store.svelte';
+	import { app, lastPages } from '$lib/store/store.svelte';
+    import { categoryMap } from '$lib/store/editor.svelte';
     import AppPoints from './AppPoints.svelte';
     import AppVariables from './AppVariables.svelte';
     import AppGroups from './AppGroups.svelte';

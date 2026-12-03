@@ -86,73 +86,75 @@
     {...prefixFilter(restProps, 'menu$')}
     style="overflow-y: hidden"
   >
-    <div style="max-height: 288px; overflow-y: auto;" onscroll={handleScroll}>
-    <List {...prefixFilter(restProps, 'list$')}>
-      {#if loadingState}
-        <Item disabled>
-          {#if loading}
-            {@render loading()}
-          {:else}
-            <Text>Loading...</Text>
-          {/if}
-        </Item>
-      {:else if errorState}
-        <Item disabled>
-          {#if error}
-            {@render error()}
-          {:else}
-            <Text>Error while fetching suggestions.</Text>
-          {/if}
-        </Item>
-      {:else}
-        {#if multiple && matches.length > 0}
-          <Item
-              onSMUIAction={selectAll}
-              onfocusin={(e) => {
-                e.preventDefault();
-                focus();
-              }}
-              class="b-line"
-            >
-              <Text>{isAllSelected ? 'Deselect All' : 'Select All'}</Text>
-          </Item>
-        {/if}
-        {#each matches.slice(0, visibleCounter) as curMatch}
-          <Item
-            disabled={getOptionDisabled(curMatch)}
-            selected={curMatch === value}
-            onSMUIAction={() =>
-              toggle ? toggleOption(curMatch) : selectOption(curMatch)}
-            onfocusin={(e) => {
-              e.preventDefault();
-              focus();
-            }}
-          >
-            {#if match}
-              {@render match(curMatch)}
-            {:else}
-              {#if multiple}
-                  <i class={multipleValue && multipleValue.includes(curMatch) ? 'mdi mdi-checkbox-outline button-icons' : 'mdi mdi-checkbox-blank-outline button-icons'}></i>
+    {#if menuOpen}
+      <div style="max-height: 288px; overflow-y: auto;" onscroll={handleScroll}>
+        <List {...prefixFilter(restProps, 'list$')}>
+          {#if loadingState}
+            <Item disabled>
+              {#if loading}
+                {@render loading()}
+              {:else}
+                <Text>Loading...</Text>
               {/if}
-              <Text>{getOptionLabel(curMatch)}</Text>
+            </Item>
+          {:else if errorState}
+            <Item disabled>
+              {#if error}
+                {@render error()}
+              {:else}
+                <Text>Error while fetching suggestions.</Text>
+              {/if}
+            </Item>
+          {:else}
+            {#if multiple && matches.length > 0}
+              <Item
+                  onSMUIAction={selectAll}
+                  onfocusin={(e) => {
+                    e.preventDefault();
+                    focus();
+                  }}
+                  class="b-line"
+                >
+                  <Text>{isAllSelected ? 'Deselect All' : 'Select All'}</Text>
+              </Item>
             {/if}
-          </Item>
-        {:else}
-          <Item
-            disabled={noMatchesActionDisabled}
-            onSMUIAction={(e) =>
-              dispatch(getElement(), 'SMUIAutocompleteNoMatchesAction', e)}
-          >
-            {#if noMatches}
-              {@render noMatches()}
+            {#each matches.slice(0, visibleCounter) as curMatch}
+              <Item
+                disabled={getOptionDisabled(curMatch)}
+                selected={curMatch === value}
+                onSMUIAction={() =>
+                  toggle ? toggleOption(curMatch) : selectOption(curMatch)}
+                onfocusin={(e) => {
+                  e.preventDefault();
+                  focus();
+                }}
+              >
+                {#if match}
+                  {@render match(curMatch)}
+                {:else}
+                  {#if multiple}
+                      <i class={multipleValue && multipleValue.includes(curMatch) ? 'mdi mdi-checkbox-outline button-icons' : 'mdi mdi-checkbox-blank-outline button-icons'}></i>
+                  {/if}
+                  <Text>{getOptionLabel(curMatch)}</Text>
+                {/if}
+              </Item>
             {:else}
-              <Text>No matches found.</Text>
-            {/if}
-          </Item>
-        {/each}
-      {/if}
-    </List>
-  </div>
+              <Item
+                disabled={noMatchesActionDisabled}
+                onSMUIAction={(e) =>
+                  dispatch(getElement(), 'SMUIAutocompleteNoMatchesAction', e)}
+              >
+                {#if noMatches}
+                  {@render noMatches()}
+                {:else}
+                  <Text>No matches found.</Text>
+                {/if}
+              </Item>
+            {/each}
+          {/if}
+        </List>
+    </div>
+  {/if}
   </Menu>
 </div>
 

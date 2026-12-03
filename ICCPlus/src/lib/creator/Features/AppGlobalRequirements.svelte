@@ -81,7 +81,7 @@
                                                             <div class="row gy-4">
                                                                 {#each req.requireds as required, j}
                                                                     <div class="{(required.requireds && required.requireds.length > 0) || required.type === 'or' ? 'col-12' : 'col-sm-6 col-12'} p-2">
-                                                                        <ObjectRequired required={required} isEditModeOn={true} />
+                                                                        <EditRequired required={required} />
                                                                         <Button onclickcapture={() => req.requireds.splice(j, 1)} class="mt-1" variant="raised">
                                                                             <Label>Delete</Label>
                                                                         </Button>
@@ -136,11 +136,12 @@
     import Button, { Label } from '@smui/button';
     import Dialog, { Title, Content, Actions } from '@smui/dialog';
     import IconButton from '@smui/icon-button';
-    import ObjectRequired from '../Object/ObjectRequired.svelte';
+    import EditRequired from '../Object/EditRequired.svelte';
     import Select, { Option } from '$lib/custom/select';
     import Textfield from '$lib/custom/textfield';
     import { Wrapper } from '$lib/custom/tooltip';
-    import { app, categoryMap, checkDupId, globalReqMap, scrollToLastRow, generateId } from '$lib/store/store.svelte';
+    import { app, checkDupId, globalReqMap, generateId } from '$lib/store/store.svelte';
+    import { categoryMap, scrollToLastRow } from '$lib/store/editor.svelte';
 	import type { Category, GlobalRequirement, Requireds } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';
@@ -150,8 +151,8 @@
     let currentDialog = $state<'none' | 'appRequirement'>('none');
     let data = $state<GlobalRequirement | Requireds>();
     let reqId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+    let cIdx = $state(0);
+    let curCat = $state(0);
     let catReq = $derived(showAll ? app.globalRequirements! : app.globalRequirements!.filter(item => item.category === cIdx));
     let reqRows = $derived.by(() => {
         const result: any[][] = [];
@@ -174,6 +175,8 @@
 
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--global-req') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,

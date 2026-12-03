@@ -13,7 +13,8 @@
 
 <script lang="ts">
     import Autocomplete from '$lib/custom/autocomplete/Autocomplete.svelte';
-    import { groupMap, getGroups } from '$lib/store/store.svelte';
+    import { groupMap } from '$lib/store/store.svelte';
+    import { getGroups } from '$lib/store/editor.svelte';
     import type { Choice, SelectableAddon } from '$lib/store/types';
 
     let { choice, index }: { choice: Choice | SelectableAddon; index: number; } = $props();

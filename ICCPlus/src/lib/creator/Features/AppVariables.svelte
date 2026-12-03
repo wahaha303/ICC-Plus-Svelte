@@ -101,7 +101,8 @@
     import Select, { Option } from '$lib/custom/select';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import { Wrapper } from '$lib/custom/tooltip';
-    import { app, checkDupId, variableMap, generateId, scrollToLastRow, categoryMap } from '$lib/store/store.svelte';
+    import { app, checkDupId, variableMap, generateId } from '$lib/store/store.svelte';
+    import { scrollToLastRow, categoryMap } from '$lib/store/editor.svelte';
     import type { Category, Variable } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';
@@ -109,8 +110,9 @@
     
     let { open, onclose, category = {idx: -1, name: '', type: 'variable'}, showAll, slots }: { open: boolean; onclose: () => void; category?: Category; showAll: boolean; slots: any } = $props();
     let variableId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+
+    let cIdx = $state(0);
+    let curCat = $state(0);
     let catVariable = $derived(showAll ? app.variables : app.variables.filter(item => item.category === cIdx));
     let variableRows = $derived.by(() => {
         const result: any[][] = [];
@@ -133,6 +135,8 @@
 
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--variables') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,

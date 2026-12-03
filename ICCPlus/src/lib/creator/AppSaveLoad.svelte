@@ -133,7 +133,8 @@
     import Textfield from '$lib/custom/textfield';
     import JsZip from 'jszip';
     import type { App } from '$lib/store/types';
-	import { app, autoSaveSlot, saveSlots, saveToSlot, deleteSlot, snackbarVariables, isDataURL, getDataURL, getTimestamp, removeNulls, initializeApp, loadFromDisk, AppSchema, appVersion, getSelectedObjectId, loadFromSlot, lastPages } from '$lib/store/store.svelte';
+	import { app, saveSlots, saveToSlot, deleteSlot, snackbarVariables, isDataURL, getDataURL, getTimestamp, removeNulls, initializeApp, AppSchema, appVersion, getSelectedObjectId, loadFromSlot, lastPages } from '$lib/store/store.svelte';
+    import { autoSaveSlot, loadFromDisk } from '$lib/store/editor.svelte';
     import AppViewerConfig from './AppViewerConfig.svelte';
     import JSZip from 'jszip';
     import { onMount } from 'svelte';

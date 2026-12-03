@@ -54,6 +54,8 @@
     import Textfield from '$lib/custom/textfield';
 
     let { open, onclose, title = '', context, closeHandler, isWord, prevText, defaultRow = 5, textLabel = '', isDeselect, isForced }: { open: boolean; onclose: () => void, title?: string, context: string, closeHandler(e: CustomEvent<{ action: string }>, wordText?: string): void, isWord?: boolean, prevText?: string, defaultRow?: number, textLabel?: string, isDeselect?: boolean, isForced?: boolean } = $props();
+
+    // svelte-ignore state_referenced_locally
     let wordText = $state(isWord && prevText ? prevText : '');
 
     function beforeClose(e: CustomEvent<{ action: string }>) {

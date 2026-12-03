@@ -11,7 +11,7 @@
             <span class="main-title">Interactive CYOA Creator Plus</span>
             <span class="sub-title">Created by MeanDelay / Recreated by Wahaha303</span>
             <span class="sub-title--version">v{appVersion}</span>
-            <span class="sub-title--date">Last Updated: {getDate('2026-11-02T14:00:00Z')}</span>
+            <span class="sub-title--date">Last Updated: {getDate('2026-12-03T14:00:00Z')}</span>
         </Title>
         <Content>
             <div class="row g-4">
@@ -62,7 +62,8 @@
     import Snackbar, {Label as SnackbarLabel } from '@smui/snackbar';
     import ViewerMain from '$lib/viewer/ViewerMain.svelte';
     import InfoMain from '$lib/information/InfoMain.svelte';
-    import { app, bgmPlayer, currentComponent, currentTheme, initStoreSaves, initBuildSaves, setShortcut, snackbarVariables, appVersion, getDate, isMediaSupport, useAltMenu, activatedMap, tmpActivatedMap, waitingBgmList, bgmVariables } from '$lib/store/store.svelte';
+    import { app, bgmPlayer, currentComponent, currentTheme, initBuildSaves, snackbarVariables, appVersion, isMediaSupport, activatedMap, tmpActivatedMap, waitingBgmList, bgmVariables } from '$lib/store/store.svelte';
+    import { initStoreSaves, getDate, setShortcut, useAltMenu } from '$lib/store/editor.svelte';
     import { onDestroy, onMount } from 'svelte';
 
     let open = $state(true);

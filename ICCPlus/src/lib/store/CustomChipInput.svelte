@@ -25,7 +25,7 @@
     import ChipInput from '$lib/custom/chip-input';
 
     type OwnProps = {
-        acValue: any[],
+        acValue?: any[],
         acOptions: any[],
         getLabel?: (e: any) => string,
         inputLabel?: string,
@@ -36,7 +36,7 @@
     }
 
     let {
-        acValue,
+        acValue = $bindable([]),
         acOptions,
         getLabel = (e) => {return e.toString()},
         inputLabel,

@@ -146,7 +146,7 @@
     import { BackgroundColor, Color, FontSize, LineHeight } from '@tiptap/extension-text-style';
     import type { Addon, Choice, Row } from './types';
     import { SanitizeExtensions, CustomParagraph, CustomImage, CustomHeading, CustomTextStyle, CustomBulletList, CustomOrderList, CustomListItem, CustomStrong, CustomItalic, CustomStrike, CustomUnderline, CustomCode, CustomDiv } from './SanitizeExtensions';
-    import { rgbToHex } from './store.svelte';
+    import { rgbToHex } from './editor.svelte';
 
     type Params = {
         callback: () => void;

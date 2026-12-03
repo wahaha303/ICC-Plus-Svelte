@@ -258,13 +258,21 @@
     import FormField from '@smui/form-field';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import Select, { Option } from '$lib/custom/select';
-    import { app, textFonts, textStyling } from '$lib/store/store.svelte';
+    import { app, textStyling } from '$lib/store/store.svelte';
+    import { textFonts } from '$lib/store/editor.svelte';
     import type { Choice, Row, Styling, textStyling as StyleType, RowDesignGroup, ObjectDesignGroup } from '$lib/store/types';
+    import { onMount } from 'svelte';
 
     let { open, onclose, data }: { open: boolean; onclose: () => void; data?: Row | Choice | RowDesignGroup | ObjectDesignGroup } = $props();
     const textAlignments = ['center', 'left', 'right', 'justify'];
-    let styling = $state<Styling>(typeof data !== 'undefined' ? data.styling || textStyling : app.styling);
+    let styling = $state<Styling>(app.styling);
     let isTransparent = $state(false);
     let dialogStyle = $derived(isTransparent ? 'opacity: 0.2' : '');
     let isDisabled = $derived(typeof data !== 'undefined' && !data.privateTextIsOn);
+
+    onMount(() => {
+        if (typeof data !== 'undefined') {
+            styling = data.styling || textStyling;
+        }
+    });
 </script>

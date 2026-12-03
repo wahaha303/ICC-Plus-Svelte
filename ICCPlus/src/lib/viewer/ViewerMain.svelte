@@ -172,7 +172,7 @@
 {#if dlgVariables.currentDialog === 'dlgCommon' && typeof dlgVariables.cFunc !== 'undefined' && typeof dlgVariables.context !== 'undefined'}
     <DlgCommon open={dlgVariables.currentDialog === 'dlgCommon'} onclose={() => (dlgVariables.currentDialog = 'none')} closeHandler={dlgVariables.cFunc} title={dlgVariables.title} context={dlgVariables.context} isWord={dlgVariables.isWord} />
 {:else if dlgVariables.currentDialog === 'selectDialog' && typeof dlgVariables.choice !== 'undefined' && typeof dlgVariables.func !== 'undefined'}
-    <ObjectSelectDialog open={dlgVariables.currentDialog === 'selectDialog'} onclose={() => (dlgVariables.currentDialog = 'none')} submit={dlgVariables.func} changeNum={dlgVariables.choice.multipleUseVariable} minVal={dlgVariables.choice.numMultipleTimesMinus} maxVal={dlgVariables.choice.numMultipleTimesPluss} />
+    <ViewSelectDialog open={dlgVariables.currentDialog === 'selectDialog'} onclose={() => (dlgVariables.currentDialog = 'none')} submit={dlgVariables.func} changeNum={dlgVariables.choice.multipleUseVariable} minVal={dlgVariables.choice.numMultipleTimesMinus} maxVal={dlgVariables.choice.numMultipleTimesPluss} />
 {/if}
 <Tooltip />
 
@@ -184,17 +184,18 @@
     import Slider from '@smui/slider';
     import Tooltip from '$lib/custom/tooltip';
     import TopAppBar, { Row as AppBarRow, Section as AppBarSection } from '@smui/top-app-bar';
-    import { app, currentComponent, currentTheme, dlgVariables, bgmVariables, downloadAsImage, loadFromDisk, cleanActivated, checkPointEnable, hexToRgba, musicPlayer, wordDialog, imgDialog, winWidth } from '$lib/store/store.svelte';
-    import AppBuildForm from './AppBuildForm.svelte';
+    import { app, currentComponent, currentTheme, dlgVariables, bgmVariables, downloadAsImage, cleanActivated, checkPointEnable, hexToRgba, musicPlayer, wordDialog, imgDialog, winWidth } from '$lib/store/store.svelte';
+    import { loadFromDisk } from '$lib/store/editor.svelte';
+    import AppBuildForm from '$lib/shared/AppBuildForm.svelte';
     import AppGlobalSettings from './AppGlobalSettings.svelte';
-    import AppPointBar from './AppPointBar.svelte';
+    import AppPointBar from '$lib/shared/AppPointBar.svelte';
     import AppSaveLoad from './AppSaveLoad.svelte';
     import AppSearchForm from './AppSearchForm.svelte';
 	import AppRow from './AppRow.svelte';
     import DlgBackpack from './DlgBackpack.svelte';
 	import ImageUpload from '$lib/store/ImageUpload.svelte';
     import DlgCommon from './DlgCommon.svelte';
-    import ObjectSelectDialog from './Object/ObjectSelectDialog.svelte';
+    import ViewSelectDialog from '$lib/shared/ViewSelectDialog.svelte';
     import { Wrapper } from '$lib/custom/tooltip';
 	import { get } from 'svelte/store';
     import type { Row } from '$lib/store/types';

@@ -128,7 +128,7 @@
     import IconButton from '@smui/icon-button';
     import Switch from '@smui/switch';
     import Textfield from '$lib/custom/textfield';
-    import AppBuildForm from './AppBuildForm.svelte';
+    import AppBuildForm from '$lib/shared/AppBuildForm.svelte';
 	import { buildAutoSaveSlot, buildSaveSlots, saveToSlot, deleteSlot, getSelectedObjectId, loadActivated, oldSaveSlots, snackbarVariables, loadFromSlot, lastPages } from '$lib/store/store.svelte';
     import { onMount } from 'svelte';
 

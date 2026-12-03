@@ -214,15 +214,16 @@
     import Switch from '@smui/switch';
     import Textfield from '$lib/custom/textfield';
     import { Wrapper } from '$lib/custom/tooltip';
-    import { app, pointTypeMap, generateId, dlgVariables, checkDupId, scrollToLastRow, categoryMap } from '$lib/store/store.svelte';
+    import { app, pointTypeMap, generateId, dlgVariables, checkDupId } from '$lib/store/store.svelte';
+    import { scrollToLastRow, categoryMap } from '$lib/store/editor.svelte';
     import type { Category, PointType } from '$lib/store/types';
     import { onMount } from 'svelte';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     
     let { open, onclose, category = {idx: -1, name: '', type: 'point'}, showAll, slots }: { open: boolean; onclose: () => void; category?: Category; showAll: boolean; slots: any } = $props();
     let pointId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+    let cIdx = $state(0);
+    let curCat = $state(0);
     let catPoint = $derived(showAll ? app.pointTypes : app.pointTypes.filter(item => item.category === cIdx));
     let pointRows = $derived.by(() => {
         const result: any[][] = [];
@@ -244,6 +245,8 @@
     let pCats = $derived(app.categories.filter(item => item.type === 'point').map(item => item.idx));
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--point') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,

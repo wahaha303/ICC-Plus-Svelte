@@ -111,7 +111,8 @@
     import Textfield from '$lib/custom/textfield';
     import { Wrapper } from '$lib/custom/tooltip';
     import CustomChipInput from '$lib/store/CustomChipInput.svelte';
-    import { app, checkDupId, choiceMap, groupMap, rowMap, generateId, getRows, getChoices, getRowLabel, getChoiceLabel, scrollToLastRow, categoryMap, getSelectables } from '$lib/store/store.svelte';
+    import { app, checkDupId, choiceMap, groupMap, rowMap, generateId, getChoiceLabel } from '$lib/store/store.svelte';
+    import { getRows, getSelectables, getRowLabel, scrollToLastRow, categoryMap } from '$lib/store/editor.svelte';
     import type { Category, Group } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';
@@ -120,8 +121,8 @@
     let { open, onclose, category = {idx: -1, name: '', type: 'group'}, showAll, slots }: { open: boolean; onclose: () => void; category?: Category; showAll: boolean; slots: any } = $props();
 
     let groupId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+    let cIdx = $state(0);
+    let curCat = $state(0);
     let catGroup = $derived(showAll ? app.groups : app.groups.filter(item => item.category === cIdx));
     let groupRows = $derived.by(() => {
         const result: any[][] = [];
@@ -144,6 +145,8 @@
 
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--group') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,

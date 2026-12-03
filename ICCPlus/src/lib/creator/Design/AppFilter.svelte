@@ -426,10 +426,17 @@
     import Switch from '@smui/switch';
     import { app, filterStyling } from '$lib/store/store.svelte';
     import type { Choice, Row, Styling, filterStyling as StyleType, RowDesignGroup, ObjectDesignGroup } from '$lib/store/types';
+    import { onMount } from 'svelte';
 
     let { open, onclose, data }: { open: boolean; onclose: () => void; data?: Row | Choice | RowDesignGroup | ObjectDesignGroup } = $props();
-    let styling = $state<Styling>(typeof data !== 'undefined' ? data.styling || filterStyling : app.styling);
+    let styling = $state<Styling>(app.styling);
     let isTransparent = $state(false);
     let dialogStyle = $derived(isTransparent ? 'opacity: 0.2' : '');
     let isDisabled = $derived(typeof data !== 'undefined' && !data.privateFilterIsOn);
+
+    onMount(() => {
+        if (typeof data !== 'undefined') {
+            styling = data.styling || filterStyling;
+        }
+    });
 </script>

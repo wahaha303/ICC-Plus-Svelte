@@ -61,7 +61,8 @@
 </Card>
 
 <script lang="ts">
-    import { currentComponent, getDate } from '$lib/store/store.svelte';
+    import { currentComponent } from '$lib/store/store.svelte';
+    import { getDate } from '$lib/store/editor.svelte';
     import Accordion from '$lib/custom/accordion';
     import Card, { Content as CardContent } from '@smui/card';
     import IconButton from '@smui/icon-button';
@@ -116,29 +117,27 @@
 
         A requirement can be added to a row by pressing the key+ symbol in the right corner, and on the choice by pressing the button that says 'Requirement'.
 
-        When one of these buttons is pressed you a dialog opens up where you have to choose what condition you'll want.
+        <b>True/False Requirement</b>
+        - Checks whether a Choice is selected and evaluates the states of Variables, Words, and Global Requirements.
+        
+        <b>Comparison Requirement</b>
+        - Compares the left-hand value against the right-hand value to evaluate the condition.
+        - You can add multiple values to the right-hand side.
+        
+        <b>Or Requirement</b>
+        - Combines multiple Requirements into a single condition. The condition is satisfied if at least one of the Requirements is met.
+        
+        <b>Custom Requirement</b>
+        - Allows you to write your own expressions to evaluate a condition.
+        - Supports all formulas available in Expression, with additional support for logical operators (excluding XOR), comparison operators, ternary operators, and variables.
 
-        <b>Add Global Requirement</b>:
-        - Use the Global Requirement defined in Manage Global Requirement.
-        <b>Add Word Requirement</b>:
-        - Insert a requirement to compare the current value of the word (Text to replace id with).
-        <b>Add Selected Choice Requirement</b>:
-        - Insert a requirement to check whether the user has selected the choice with the specified id.
-        - If the choice can be selected multiple times, you can append /ON#Number after the id to check whether it has been selected at least a certain number of times (e.g., choice-id/ON#2).
-        <b>Add Non-Selected Choice Requirement</b>:
-        - Insert a requirement to check whether the user has not selected the choice with the specified id.
-        <b>Add Point Requirement</b>
-        - Insert a requirement to compare the current value of the Point-type.
-        <b>Add Point Comparison Requirement</b>
-        - Insert a requirement to compare the values of two Point-types.
-        - Arithmetic operations can be added to the Point-type located on the right-hand side.
-        <b>'X of These is Met' Requirement</b>
-        - Insert a requirement to check whether the user has met at least X requirements.
-        <b>'X of These is Not Met' Requirement</b>
-        - Insert a requirement to check whether the user has met fewer than X requirements.
-        <b>'Selected X or more from' Requirements</b>
-        - Insert a requirement to check whether the user has selected at least X choices among those included in the Group / Row / All Rows.
-
+        <i>Available Variables</i>
+        - {point:Point ID} : Returns the current value of the specified Point Type.
+        - {choice:Choice ID} : Returns the number of times the specified Choice has been selected. For non-Multi Choice types, returns 0 if unselected or 1 if selected.
+        - {row:Row ID} : Returns the number of selected Choices in the specified Row.
+        - {word:Word ID} : Returns the text value of the specified Word.
+        - {variable:Variable ID} : Returns the specified Variable's value as a number (False: 0, True: 1).
+        - {req:Requirement ID} : Returns the status of the specified Global Requirement as a number (False: 0, True: 1).
 
         More than one of these requirements can be added to each row, choice, addon, score and requirement.`
     }, {
@@ -224,6 +223,34 @@
     }];
     const changelogList = [{
         open: true,
+        title: `v2.11.0 / ${getDate('2026-12-03T14:00:00Z')}`,
+        text: `<span style="color: green">Choice</span>
+        - Added option to display pre-discount score value with strikethrough.
+        - Added option to exclude from score update notifications
+        - Fixed issue where modified choices per row via Change choices per row option were not reset after Clear selected choices.
+        - Fixed issue where certain option combinations caused infinite loops.
+        - Fixed issue where choices with empty titles were displayed in score update notifications.
+
+        <span style="color: green">Addon</span>
+        - Fixed issue where Count Multi-Choice Selections Separately option was not displayed.
+
+        <span style="color: green">Requirement</span>
+        - Reworked Requirement system. See "What is a requirement and how do I create one?" in QnA tab for details.
+        - Added option to compare Choice Selection, Selected in Row, Selected in Group, and Selected in All Rows in Comparison requirement.
+        - Added option to enter custom expressions directly as a requirement.
+
+        <span style="color: green">Build Form</span>
+        - Added option to encode build code.
+
+        <span style="color: green">Backpack</span>
+        - Fixed issue where downloads failed entirely when external images without CORS support were included by adding logic to skip those images.
+
+        <span style="color: green">Miscellaneous</span>
+        - Fixed issue where editing rows with large numbers of choices caused severe lag in Chromium based browsers.
+        - Fixed issue where cropping certain images increased their file size.
+        `
+    }, {
+        open: false,
         title: `v2.10.17 / ${getDate('2026-11-02T14:00:00Z')}`,
         text: `<span style="color: green">Miscellaneous</span>
         - Fixed issue where ICC Plus did not work properly in legacy browsers.

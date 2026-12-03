@@ -17,93 +17,78 @@
                         <Label>Paste the copied requirement</Label>
                     </Button>
                 </div>
-                <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('gid', true, '')}>
-                        <Label>Add Global Requirement</Label>
-                    </Button>
-                </div>
-                <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('word', true, '')}>
-                        <Label>Add Word Requirement</Label>
-                    </Button>
-                </div>
             </div>
             <div class="row pb-2">
-                <div class="col-12 px-3 pb-2">Choice Requirements</div>
+                <div class="col-12 px-3 pb-2">True/False Requirement</div>
                 <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('id', true, '')}>
-                        <Label>Add selected Choice requirement</Label>
-                    </Button>
-                </div>
-                <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('id', false, '')}>
-                        <Label>Add non-selected Choice requirement</Label>
-                    </Button>
-                </div>
-            </div>
-            <div class="row pb-2">
-                <div class="col-sm-6 col-12">
-                    <div class="col-12 px-1 pb-2">Point Requirements</div>
-                    <div class="col-12 pb-3">
-                        <Select bind:value={pointRequire} label="Point Operator" variant="filled" alwaysFloat={true}>
-                            {#each pointRequireList as requirement (requirement.text)}
-                                <Option value={requirement.value}>{requirement.text}</Option>
-                            {/each}
-                        </Select>
-                    </div>
-                    <div class="col-12 pb-3">
-                        <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('points', true, pointRequire)}>
-                            <Label>Add Point Requirement</Label>
-                        </Button>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-12">
-                    <div class="col-12 px-1 pb-2">Point Comparison Requirements</div>
-                    <div class="col-12 pb-3">
-                        <Select bind:value={pointComparisonRequire} label="Point Comparison Operator" variant="filled" alwaysFloat={true}>
-                            {#each pointRequireList as requirement (requirement.text)}
-                                <Option value={requirement.value}>{requirement.text}</Option>
-                            {/each}
-                        </Select>
-                    </div>
-                    <div class="col-12 pb-3">
-                        <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('pointCompare', true, pointRequire)}>
-                            <Label>Add Point Comparison Requirement</Label>
-                        </Button>
-                    </div>
-                </div>
-            </div>
-            <div class="row pb-2">
-                <div class="col-12 px-3 pb-2">Or Requirements</div>
-                <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('or', true, '')}>
-                        <Label>'X of these is met' Requirement</Label>
-                    </Button>
+                    <Select bind:value={tfTarget} label="Target" variant="filled" alwaysFloat={true}>
+                        {#each tfTargets as target (target.text)}
+                            <Option value={target.value}>{target.text}</Option>
+                        {/each}
+                    </Select>
                 </div>
                 <div class="col-sm-6 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('or', false, '')}>
-                        <Label>'X of these is not met' Requirement</Label>
-                    </Button>
+                    <Select bind:value={tfState} label="State" variant="filled" alwaysFloat={true}>
+                        {#each tfStates as state (state.text)}
+                            <Option value={state.value}>{state.text}</Option>
+                        {/each}
+                    </Select>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-12 px-3 pb-2">'Selected X or more From' Requirements</div> 
                 <div class="col-12 pb-3">
-                    <Textfield bind:value={numberOfSelection} label="Number of Selections" variant="filled" type="number" />
-                </div>
-                <div class="col-sm-4 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('selFromGroups', true, '')}>
-                        <Label>From Groups</Label>
+                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired(tfTarget, tfState, '')}>
+                        <Label>Add True/False Requirement</Label>
                     </Button>
                 </div>
+            </div>
+            <div class="row pb-2">
+                <div class="col-12 px-3 pb-2">Comparison Requirement</div>
                 <div class="col-sm-4 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('selFromRows', true, '')}>
-                        <Label>From Rows</Label>
-                    </Button>
+                    <Select bind:value={cmpSource} label="Source" variant="filled" alwaysFloat={true}>
+                        {#each comparisonSources as source (source.text)}
+                            <Option value={source.value}>{source.text}</Option>
+                        {/each}
+                    </Select>
                 </div>
                 <div class="col-sm-4 col-12 pb-3">
-                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('selFromWhole', true, '')}>
-                        <Label>From All</Label>
+                    <Select bind:value={pointRequire} label="Operator" variant="filled" alwaysFloat={true}>
+                        {#each comparisonOperators as requirement (requirement.text)}
+                            <Option value={requirement.value}>{requirement.text}</Option>
+                        {/each}
+                    </Select>
+                </div>
+                <div class="col-sm-4 col-12 pb-3">
+                    <Select bind:value={cmpTarget} label="Target" variant="filled" alwaysFloat={true}>
+                        {#each comparisonTargets as target (target.text)}
+                            <Option value={target.value}>{target.text}</Option>
+                        {/each}
+                    </Select>
+                </div>
+                <div class="col-12 pb-3">
+                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired(cmpSource, true, pointRequire, cmpTarget)}>
+                        <Label>Add Comparison Requirement</Label>
+                    </Button>
+                </div>
+            </div>
+            <div class="row pb-2">
+                <div class="col-12 px-3 pb-2">Or Requirement</div>
+                <div class="col-12 pb-3">
+                    <Select bind:value={orState} label="State" variant="filled" alwaysFloat={true}>
+                        {#each tfStates as state (state.text)}
+                            <Option value={state.value}>{state.text}</Option>
+                        {/each}
+                    </Select>
+                </div>
+                <div class="col-12 pb-3">
+                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('or', orState, '')}>
+                        <Label>Add Or Requirement</Label>
+                    </Button>
+                </div>
+            </div>
+            <div class="row pb-2">
+                <div class="col-12 px-3 pb-2">Custom Requirement</div>
+                <div class="col-12 pb-3">
+                    <Button variant="raised" class="w-100" onclickcapture={() => addNewRequired('custom', true, '')}>
+                        <Label>Add Custom Requirement</Label>
                     </Button>
                 </div>
             </div>
@@ -119,12 +104,12 @@
     import Button, { Label } from '@smui/button';
     import Dialog, { Title, Content, Actions } from '@smui/dialog';
     import Select, { Option } from '$lib/custom/select';
-    import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import { app, dlgVariables, snackbarVariables } from '$lib/store/store.svelte';
 	import type { Addon, Choice, Requireds, Row, Score, GlobalRequirement } from '$lib/store/types';
-    
+    import { NUMBER, POINT, CHOICE, ROW, GROUP } from '$lib/store/constants';
+
     let { open, onclose, data, orReq = false }: { open: boolean; onclose: () => void; data: Row | Choice | Addon | Score | Requireds | GlobalRequirement; orReq?: boolean } = $props();
-    const pointRequireList = [{
+    const comparisonOperators = [{
         text: '> More than',
         value: '1'
     }, {
@@ -143,16 +128,69 @@
         text: '!= Not Equal to',
         value: '6'
     }];
+    const tfStates = [{
+        text: 'True',
+        value: true
+    }, {
+        text: 'False',
+        value: false
+    }];
+    const tfTargets = [{
+        text: 'Choice / Variable',
+        value: 'id'
+    }, {
+        text: 'Word',
+        value: 'word'
+    }, {
+        text: 'Global Requirement',
+        value: 'gid'
+    }];
+    const comparisonSources = [{
+        text: 'Point Type',
+        value: 'points'
+    }, {
+        text: 'Choice Selection',
+        value: 'choice'
+    }, {
+        text: 'Selected in Row',
+        value: 'selFromRows'
+    }, {
+        text: 'Selected in Group',
+        value: 'selFromGroups'
+    }, {
+        text: 'Selected in All Rows',
+        value: 'selFromWhole'
+    }];
+    const comparisonTargets = [{
+        text: 'Number',
+        value: NUMBER
+    }, {
+        text: 'Point Type',
+        value: POINT
+    }, {
+        text: 'Choice Selection',
+        value: CHOICE
+    }, {
+        text: 'Selected in Row',
+        value: ROW
+    }, {
+        text: 'Selected in Group',
+        value: GROUP
+    }];
     let pointRequire = $state('1');
-    let pointComparisonRequire = $state('1');
     let numberOfSelection = $state(1);
+    let tfTarget = $state('id');
+    let tfState = $state(true);
+    let cmpSource = $state('points');
+    let cmpTarget = $state(0);
+    let orState = $state(true);
 
     function beforeClose() {
         if (orReq && dlgVariables.isWord) dlgVariables.isWord = false;
         onclose();
     }
 
-    function addNewRequired(type: string, bType: boolean, operator: string) {
+    function addNewRequired(type: string, bType: boolean, operator: string, cmpType?: number) {
         if (orReq) {
             const req = data as Requireds;
             if (req.orRequireds) {
@@ -175,6 +213,7 @@
                     orNum: 1,
                     selNum: numberOfSelection,
                     selFromOperators: '1',
+                    cmpType: cmpType,
                     more: []
                 });
             }
@@ -198,10 +237,10 @@
                 orNum: 1,
                 selNum: numberOfSelection,
                 selFromOperators: '1',
+                cmpType: cmpType,
                 more: []
             });
         }
-        
     }
 
     function pasteRequired() {

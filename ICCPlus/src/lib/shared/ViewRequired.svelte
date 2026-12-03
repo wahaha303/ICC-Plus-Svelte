@@ -21,10 +21,10 @@
 <script lang="ts">
     import DOMPurify from 'dompurify';
     import type { Requireds } from '$lib/store/types';
-    import { app, globalReqMap, replaceText, sanitizeArg, checkReq, checkRequirements, getChoiceTitle } from '$lib/store/store.svelte';
+    import { app, globalReqMap, replaceText, sanitizeArg, getChoiceTitle, checkRequirements, checkReq } from '$lib/store/store.svelte';
     
-    const { required, scoreText }: { required: Requireds; scoreText?: string; } = $props();
-    
+    let { required, scoreText }: { required: Requireds; scoreText?: string; } = $props();
+
     let globalRequireds = $derived.by(() => {
         let globalReq = globalReqMap.get(required.reqId);
         if (typeof globalReq !== 'undefined' && typeof app.globalRequirements !== 'undefined') {
@@ -32,6 +32,8 @@
         }
         return [];
     });
+    let reqTitle = $derived(replaceText(getChoiceTitle(required)));
+
     let isShowReq = $derived.by(() => {
         let result = false;
         if (required.showRequired) {
@@ -49,5 +51,4 @@
         }
         return result;
     });
-    let reqTitle = $derived(replaceText(getChoiceTitle(required)));
 </script>

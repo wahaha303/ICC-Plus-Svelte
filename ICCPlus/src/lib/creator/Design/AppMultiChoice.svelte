@@ -96,8 +96,10 @@
     import FormField from '@smui/form-field';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import Select, { Option } from '$lib/custom/select';
-    import { app, textFonts, multiChoiceStyling } from '$lib/store/store.svelte';
+    import { app, multiChoiceStyling } from '$lib/store/store.svelte';
+    import { textFonts } from '$lib/store/editor.svelte';
     import type { Choice, Row, Styling, multiChoiceStyling as StyleType, RowDesignGroup, ObjectDesignGroup } from '$lib/store/types';
+    import { onMount } from 'svelte';
 
     let { open, onclose, data }: { open: boolean; onclose: () => void; data?: Row | Choice | RowDesignGroup | ObjectDesignGroup } = $props();
     const counterPositions = [{
@@ -116,8 +118,14 @@
         text: "Bottom of Choice Addons",
         value: 4
     }];
-    let styling = $state<Styling>(typeof data !== 'undefined' ? data.styling || multiChoiceStyling : app.styling);
+    let styling = $state<Styling>(app.styling);
     let isTransparent = $state(false);
     let dialogStyle = $derived(isTransparent ? 'opacity: 0.2' : '');
     let isDisabled = $derived(typeof data !== 'undefined' && !data.privateMultiChoiceIsOn);
+
+    onMount(() => {
+        if (typeof data !== 'undefined') {
+            styling = data.styling || multiChoiceStyling;
+        }
+    });
 </script>

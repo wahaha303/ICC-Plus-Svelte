@@ -462,7 +462,8 @@
     import TabBar from '@smui/tab-bar';
     import Textfield from '$lib/custom/textfield';
     import AppCustomCSS from './AppCustomCSS.svelte';
-	import { app, musicPlayer, bgmVariables, choiceMap, textFonts, autoSave, cyoaAbortController, snackbarVariables, useAltMenu, toggleAltMenu } from '$lib/store/store.svelte';
+	import { app, musicPlayer, bgmVariables, choiceMap, snackbarVariables } from '$lib/store/store.svelte';
+    import { textFonts, autoSave, cyoaAbortController, useAltMenu, toggleAltMenu } from '$lib/store/editor.svelte';
 	import { get } from 'svelte/store';
 
     let { open, onclose }: { open: boolean; onclose: () => void; } = $props();

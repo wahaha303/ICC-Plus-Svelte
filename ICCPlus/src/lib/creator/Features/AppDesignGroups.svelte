@@ -127,7 +127,8 @@
     import AppPrivateDesign from './AppPrivateDesign.svelte';
     import { Wrapper } from '$lib/custom/tooltip';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
-    import { app, checkDupId, choiceMap, rowDesignMap, rowMap, objectDesignMap, generateId, getRows, getChoices, getBackpackRows, getBackpackChoices, getGroups, getRowLabel, getChoiceLabel, getGroupLabel, scrollToLastRow, categoryMap, groupMap } from '$lib/store/store.svelte';
+    import { app, checkDupId, choiceMap, rowDesignMap, rowMap, objectDesignMap, generateId, getChoiceLabel, groupMap } from '$lib/store/store.svelte';
+    import { getRows, getChoices, getBackpackRows, getBackpackChoices, getGroups, getRowLabel, getGroupLabel, scrollToLastRow, categoryMap } from '$lib/store/editor.svelte';
 	import type { RowDesignGroup, ObjectDesignGroup, Category } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';
@@ -137,8 +138,10 @@
     let currentDialog = $state<'none' | 'privateDesign'>('none');
     let data = $state<RowDesignGroup | ObjectDesignGroup>();
     let designId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+    let cIdx = $state(0);
+    let curCat = $state(0);
+
+    // svelte-ignore state_referenced_locally
     let designGroup = (isRow ? app.rowDesignGroups : app.objectDesignGroups) || [];
     let catGroup = $derived(showAll ? designGroup : designGroup.filter(item => item.category === cIdx));
     let groupRows = $derived.by(() => {
@@ -162,6 +165,8 @@
 
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--design-group') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,

@@ -19,19 +19,18 @@
 
 <script lang="ts">
     import DOMPurify from 'dompurify';
-    import { checkActivated, checkRequirements, getStyling, globalReqMap, pointTypeMap, sanitizeArg, variableMap, hexToRgba, choiceMap, calcStackDiscount } from '$lib/store/store.svelte';
-    import type { Addon, Choice, Row, Score } from '$lib/store/types';
+    import { checkRequirements, getStyling, pointTypeMap, sanitizeArg, hexToRgba, globalReqMap, variableMap, checkActivated } from '$lib/store/store.svelte';
+    import type { Choice, Row, Score, SelectableAddon } from '$lib/store/types';
     import { evaluate } from '@antv/expr';
     import { DISABLED, ACTIVE } from '$lib/store/constants';
 
-    let { score, row, choice, addon }: { score: Score; row?: Row; choice: Choice; addon?: Addon; } = $props();
-    let data = $derived(addon ? addon : choice);
+    let { score, row, choice, data }: { score: Score; row?: Row; choice: Choice; data: Choice | SelectableAddon } = $props();
     let textStyle = $derived(getStyling('privateTextIsOn', row, choice));
     let filterStyle = $derived(getStyling('privateFilterIsOn', row, choice));
     let pointType = $derived(pointTypeMap.get(score.id));
     let isEnabled = $derived(checkRequirements(data.requireds));
     let discountTexts = $derived.by(() => {
-        const result = { before: '', after: '', replace: false, show: false, hideVal: false, hideIcon: false };
+        const result = { before: '', after: '', replace: false, show: false, hideVal: false, hideIcon: false, showOrig: false };
         const beforeTexts: string[] = [];
         const afterTexts: string[] = [];
         if (!score.discountIsOn || !score.appliedDiscount || typeof score.discounts === 'undefined') return result;
@@ -49,6 +48,7 @@
                 if (dc.replaceText) result.replace = true;
                 if (dc.hideValue) result.hideVal = true;
                 if (dc.hideIcon) result.hideIcon = true;
+                if (dc.showOrig) result.showOrig = true;
                 if (!dc.stackable) break;
             }
         }
@@ -85,6 +85,7 @@
         if (score.hideValue) return '';
 
         let value = score.value;
+        let discounted = false;
         if (score.isRandom && !score.setValue) {
             return scoreRandomValue;
         }
@@ -107,7 +108,10 @@
         }
         if (discountTexts.show && score.appliedDiscount) {
             if (discountTexts.replace && discountTexts.hideVal) return '';
-            if (typeof score.discountScore !== 'undefined') value = score.discountScore;
+            if (typeof score.discountScore !== 'undefined') {
+                value = score.discountScore;
+                discounted = true;
+            }
         }
         value = Math.abs(value);
         if (!pointType?.allowFloat) {
@@ -119,9 +123,16 @@
             value = value * (data.multipleUseVariable + 1);
         }
         if (pointType?.plussOrMinusAdded) {
-            let prefix = pointType.plussOrMinusInverted ? (checkNegative ? '-' : '+') : (checkNegative ? '+' : '-');
+            const prefix = pointType.plussOrMinusInverted ? (checkNegative ? '-' : '+') : (checkNegative ? '+' : '-');
+            if (discounted && discountTexts.showOrig) {
+                const origCheck = pointType?.treatZeroAsNegative ? score.value <= 0 : score.value < 0;
+                const origPrefix = pointType.plussOrMinusInverted ? (origCheck ? '-' : '+') : (origCheck ? '+' : '-');
+
+                return `<s>${origPrefix}${score.value}</s> ${prefix}${value}`;
+            }
             return `${prefix}${value}`;
         }
+        if (discounted && discountTexts.showOrig) return `<s>${score.value}</s> ${value}`;
         return `${value}`;
     });
     let scoreRandomValue = $derived.by(() => {

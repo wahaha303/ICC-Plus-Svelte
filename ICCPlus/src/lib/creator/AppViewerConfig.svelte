@@ -149,7 +149,8 @@
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import Select, { Option } from '$lib/custom/select';
     import Switch from '@smui/switch';
-    import { app, textFonts } from '$lib/store/store.svelte';
+    import { app } from '$lib/store/store.svelte';
+    import { textFonts } from '$lib/store/editor.svelte';
 
     let { open, onclose }: { open: boolean; onclose: () => void; } = $props();
     const types = [{

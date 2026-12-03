@@ -94,7 +94,7 @@
                                                             <div class="row gy-4">
                                                                 {#each sfx.requireds as required, j}
                                                                     <div class="{(required.requireds && required.requireds.length > 0) || required.type === 'or' ? 'col-12' : 'col-sm-6 col-12'} p-2">
-                                                                        <ObjectRequired required={required} isEditModeOn={true} />
+                                                                        <EditRequired required={required} />
                                                                         <Button onclickcapture={() => sfx.requireds.splice(j, 1)} class="mt-1" variant="raised">
                                                                             <Label>Delete</Label>
                                                                         </Button>
@@ -150,12 +150,13 @@
     import Dialog, { Title, Content, Actions } from '@smui/dialog';
     import FormField from '@smui/form-field';
     import IconButton from '@smui/icon-button'; 
-    import ObjectRequired from '../Object/ObjectRequired.svelte';
+    import EditRequired from '../Object/EditRequired.svelte';
     import Slider from '@smui/slider';
     import Switch from '@smui/switch';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import { Wrapper } from '$lib/custom/tooltip';
-    import { app, checkDupId, sfxMap, generateId, scrollToLastRow, loadSfx, playSfx, audioBuffers, snackbarVariables, getGroups, groupMap, getGroupLabel } from '$lib/store/store.svelte';
+    import { app, checkDupId, sfxMap, generateId, loadSfx, playSfx, audioBuffers, snackbarVariables } from '$lib/store/store.svelte';
+    import { scrollToLastRow, getGroups, getGroupLabel } from '$lib/store/editor.svelte';
     import type { Requireds, SoundEffect } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';

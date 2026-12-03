@@ -224,7 +224,7 @@
 {:else if dlgVariables.currentDialog === 'dlgCommon' && typeof dlgVariables.cFunc !== 'undefined' && typeof dlgVariables.context !== 'undefined'}
     <DlgCommon open={dlgVariables.currentDialog === 'dlgCommon'} onclose={() => (dlgVariables.currentDialog = 'none')} closeHandler={dlgVariables.cFunc} title={dlgVariables.title} context={dlgVariables.context} isWord={dlgVariables.isWord} />
 {:else if dlgVariables.currentDialog === 'selectDialog' && typeof dlgVariables.choice !== 'undefined' && typeof dlgVariables.func !== 'undefined'}
-    <ObjectSelectDialog open={dlgVariables.currentDialog === 'selectDialog'} onclose={() => (dlgVariables.currentDialog = 'none')} submit={dlgVariables.func} changeNum={dlgVariables.choice.multipleUseVariable} minVal={dlgVariables.choice.numMultipleTimesMinus} maxVal={dlgVariables.choice.numMultipleTimesPluss} />
+    <ViewSelectDialog open={dlgVariables.currentDialog === 'selectDialog'} onclose={() => (dlgVariables.currentDialog = 'none')} submit={dlgVariables.func} changeNum={dlgVariables.choice.multipleUseVariable} minVal={dlgVariables.choice.numMultipleTimesMinus} maxVal={dlgVariables.choice.numMultipleTimesPluss} />
 {/if}
 <Menu bind:this={menu} onSMUIMenuSurfaceClosed={removeAnchor} anchor={false} anchorElement={menuVariables.anchor || undefined} anchorCorner="BOTTOM_RIGHT" style={menuStyle}>
     <List>
@@ -260,14 +260,15 @@
     import Slider from '@smui/slider';
     import Tooltip, { Wrapper } from '$lib/custom/tooltip';
     import TopAppBar, { Row as AppBarRow, Section as AppBarSection } from '@smui/top-app-bar';
-    import { app, currentComponent, rowMap, choiceMap, activatedMap, cleanActivated, generateId, dlgVariables, tmpActivatedMap, bgmVariables, toggleTheme, scoreSet, checkPointEnable, groupMap, objectDesignMap, rowDesignMap, hexToRgba, useAltMenu, snackbarVariables, menuVariables, removeAnchor, clearClipboard, deleteDiscount, exportData, importData, musicPlayer, wordDialog, imgDialog, winWidth, checkRequirements } from '$lib/store/store.svelte';
+    import { app, currentComponent, rowMap, choiceMap, activatedMap, cleanActivated, generateId, dlgVariables, tmpActivatedMap, bgmVariables, toggleTheme, scoreSet, checkPointEnable, groupMap, objectDesignMap, rowDesignMap, hexToRgba, snackbarVariables, deleteDiscount, musicPlayer, wordDialog, imgDialog, winWidth, checkRequirements } from '$lib/store/store.svelte';
+    import { useAltMenu, menuVariables, removeAnchor, clearClipboard, exportData, importData } from '$lib/store/editor.svelte';
     import type { Row, Choice, SelectableAddon } from '$lib/store/types';
-    import AppBuildForm from './AppBuildForm.svelte';
+    import AppBuildForm from '$lib/shared/AppBuildForm.svelte';
     import AppDesign from './AppDesign.svelte';
 	import AppFeature from './AppFeature.svelte';
     import AppSaveLoad from './AppSaveLoad.svelte';
 	import AppRow from './AppRow.svelte';
-    import AppPointBar from './AppPointBar.svelte';
+    import AppPointBar from '$lib/shared/AppPointBar.svelte';
     import DlgBackpack from './DlgBackpack.svelte';
 	import ImageUpload from '$lib/store/ImageUpload.svelte';
 	import AppButtonSettings from './AppButtonSettings.svelte';
@@ -282,7 +283,7 @@
 	import AppObjectList from './AppObjectList.svelte';
 	import AppGlobalSettings from './AppGlobalSettings.svelte';
     import DlgCommon from './DlgCommon.svelte';
-    import ObjectSelectDialog from './Object/ObjectSelectDialog.svelte';
+    import ViewSelectDialog from '$lib/shared/ViewSelectDialog.svelte';
 	import { get } from 'svelte/store';
     import { tick } from 'svelte';
 

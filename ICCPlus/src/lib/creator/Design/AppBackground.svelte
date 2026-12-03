@@ -223,11 +223,12 @@
     import ImageUpload from '$lib/store/ImageUpload.svelte';
     import { app, backgroundStyling } from '$lib/store/store.svelte';
     import type { Choice, Row, Styling, backgroundStyling as StyleType, RowDesignGroup, ObjectDesignGroup } from '$lib/store/types';
+    import { onMount } from 'svelte';
 
     let { open, onclose, data, isChoice = false }: { open: boolean; onclose: () => void; data?: Row | Choice | RowDesignGroup | ObjectDesignGroup, isChoice?: boolean } = $props();
     let currentDialog = $state<'none' | 'appImageUpload'>('none');
     let imgProp = $state('');
-    let styling = $state<Styling>(typeof data !== 'undefined' ? data.styling || backgroundStyling : app.styling);
+    let styling = $state<Styling>(app.styling);
     let isTransparent = $state(false);
     let dialogStyle = $derived(isTransparent ? 'opacity: 0.2' : '');
     let isDisabled = $derived(typeof data !== 'undefined' && !data.privateBackgroundIsOn);
@@ -240,5 +241,11 @@
     });
     $effect(() => {
         if (styling.objectBackgroundImage === '') styling.isObjectBackgroundOverlay = false;
+    });
+
+    onMount(() => {
+        if (typeof data !== 'undefined') {
+            styling = data.styling || backgroundStyling;
+        }
     });
 </script>

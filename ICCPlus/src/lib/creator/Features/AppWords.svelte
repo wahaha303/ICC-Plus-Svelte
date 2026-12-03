@@ -102,15 +102,17 @@
     import Select, { Option } from '$lib/custom/select';
     import Textfield from '$lib/custom/textfield/Textfield.svelte';
     import { Wrapper } from '$lib/custom/tooltip';
-    import { app, checkDupId, wordMap, generateId, scrollToLastRow, categoryMap } from '$lib/store/store.svelte';
+    import { app, checkDupId, wordMap, generateId } from '$lib/store/store.svelte';
+    import { scrollToLastRow, categoryMap } from '$lib/store/editor.svelte';
     import type { Category, Word } from '$lib/store/types';
     import { createVirtualizer } from '@tanstack/svelte-virtual';
     import { onMount } from 'svelte';
     
     let { open, onclose, category = {idx: -1, name: '', type: 'word'}, showAll, slots }: { open: boolean; onclose: () => void; category?: Category; showAll: boolean; slots: any } = $props();
     let wordId = '';
-    let cIdx = $state(category.idx);
-    let curCat = $state(category.idx);
+
+    let cIdx = $state(0);
+    let curCat = $state(0);
     let catWord = $derived(showAll ? app.words : app.words.filter(item => item.category === cIdx));
     let wordRows = $derived.by(() => {
         const result: any[][] = [];
@@ -133,6 +135,8 @@
 
 
     onMount(() => {
+        cIdx = category.idx;
+        curCat = category.idx;
         virtualListEl = document.getElementById('dialog--word') as HTMLDivElement;
         $virtualizer.setOptions({
             getScrollElement: () => virtualListEl,
