@@ -1,7 +1,5 @@
 <div class="row-bg row-{row.id}-bg row-bg-{row.id} text-center{rowBodyBgColor && rowBodyBgColor.isBackgroundOverlay ? ' bg-overlay' : ''}{!isEnabled ? ' hidden' : ''}" style={rowBody} bind:clientWidth={width}>
-    {#if isEnabled}
-        <ViewRow row={row} windowWidth={windowWidth} preloadImages={preloadImages} />
-    {/if}
+    <ViewRow row={row} windowWidth={windowWidth} preloadImages={preloadImages} />
     {#if isEnabled}
         <div class="row gx-0 m-0 p-0{rowJustify}">
             {#if row.isResultRow}
@@ -179,39 +177,4 @@
         }
         return styles.join(' ');
     });
-
-    function createNewObject() {
-        let id = generateId(0, app.objectIdLength, 'choice');
-        let idx = row.objects.length;
-        row.objects.push({
-            index: idx,
-            id: id,
-            title: app.defaultChoiceTitle,
-            text: app.defaultChoiceText,
-            debugTitle: '',
-            image: '',
-            template: app.defaultChoiceTemplate,
-            objectWidth: app.defaultChoiceWidth,
-            isActive: false,
-            multipleUseVariable: 0,
-            initMultipleTimesMinus: 0,
-            selectedThisManyTimesProp: 0,
-            requireds: [],
-            addons: [],
-            scores: [],
-            groups: [],
-            objectDesignGroups: []
-        });
-        if (typeof row.groups !== 'undefined' && row.groups.length > 0) {
-            for (let i = 0; i < row.groups.length; i++) {
-                const group = groupMap.get(row.groups[i]);
-                if (typeof group !== 'undefined') {
-                    row.objects[idx].groups.push(group.id);
-                    let elementIndex = group.elements.indexOf(id);
-                    if (elementIndex === -1) group.elements.push(id);
-                }
-            }
-        }
-        choiceMap.set(id, {choice: row.objects[idx], row: row});
-    }
 </script>

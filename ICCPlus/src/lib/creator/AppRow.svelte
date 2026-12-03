@@ -1,15 +1,15 @@
-<div class="row-bg row-{row.id}-bg row-bg-{row.id} text-center{rowBodyBgColor && rowBodyBgColor.isBackgroundOverlay ? ' bg-overlay' : ''}{!bCreatorMode && !isEnabled ? ' hidden' : ''}" class:row-edit-button__wrapper={app.useChoiceEditBtn && bCreatorMode} style={rowBody} bind:clientWidth={width}>
-    {#if bCreatorMode && (row.isEditModeOn || row.isSimpleEditMode)}
+<div class="row-bg row-{row.id}-bg row-bg-{row.id} text-center{rowBodyBgColor && rowBodyBgColor.isBackgroundOverlay ? ' bg-overlay' : ''}{!row.isEditModeOn && !row.isSimpleEditMode && !isEnabled ? ' hidden' : ''}" class:row-edit-button__wrapper={app.useChoiceEditBtn} style={rowBody} bind:clientWidth={width}>
+    {#if row.isEditModeOn || row.isSimpleEditMode}
         <EditRow row={row} width={width} />
-    {:else if isEnabled}
-        {#if app.useChoiceEditBtn && bCreatorMode}
+    {:else}
+        {#if app.useChoiceEditBtn}
             <div class="row-edit-button" style="width: auto; margin-right: {rowStyle.rowMargin}%;">
                 <IconButton onclickcapture={() => row.isSimpleEditMode = true} size="button"><i class="mdi mdi-wrench"></i></IconButton>
             </div>
         {/if}
         <ViewRow row={row} windowWidth={windowWidth} preloadImages={preloadImages} />
     {/if}
-    {#if (bCreatorMode && row.isEditModeOn) || isEnabled}
+    {#if row.isEditModeOn || isEnabled}
         <div class="row gx-0 m-0 p-0{rowJustify}">
             {#if row.isResultRow}
                 {#each resultRow as val, i (val.choice)}
@@ -24,7 +24,7 @@
                     <AppObject row={row} choice={choice} index={i} windowWidth={windowWidth} bCreatorMode={bCreatorMode} preloadImages={preloadImages} isBackpack={isBackpack} mainDiv={mainDiv} />
                 {/each}
             {/if}
-            {#if (bCreatorMode && row.isEditModeOn && !row.isResultRow && !row.isGroupRow)}
+            {#if row.isEditModeOn && !row.isResultRow && !row.isGroupRow}
                 <div class="p-2 {objectWidthClass()}">
                     <Wrapper text="L: Create New Single Choice<br>R: Paste Choice">
                         <button type="button" class="create-box col-12" style="min-height: 651px; font-size: 40px;" onclickcapture={createNewObject} oncontextmenu={(e: MouseEvent) => {

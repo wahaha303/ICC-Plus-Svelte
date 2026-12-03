@@ -1,9 +1,9 @@
-{#if bCreatorMode && (row.isEditModeOn || choice.isEditModeOn) && !row.isResultRow && !row.isGroupRow}
+{#if (row.isEditModeOn || choice.isEditModeOn) && !row.isResultRow && !row.isGroupRow}
     <EditObject row={row} choice={choice} index={index} bCreatorMode={bCreatorMode} isBackpack={isBackpack} mainDiv={mainDiv} isSearch={isSearch} />
-{:else if !(bCreatorMode && row.isEditModeOn) && isShown}
+{:else if !row.isEditModeOn && isShown}
     <div class={objectWidthClass()}>
         <div class:fullHeight={fullHeight} class:position-relative={app.useChoiceEditBtn && !row.isResultRow && !row.isGroupRow} class="d-flex">
-            {#if app.useChoiceEditBtn && !row.isResultRow && !row.isGroupRow && bCreatorMode}
+            {#if app.useChoiceEditBtn && !row.isResultRow && !row.isGroupRow}
                 <div class="choice-edit-button">
                     <IconButton onclickcapture={() => choice.isEditModeOn = true} size="button"><i class="mdi mdi-wrench"></i></IconButton>
                 </div>
@@ -25,7 +25,7 @@
     let objectStyle = $derived(getStyling('privateObjectIsOn', row, choice));
     let filterStyle = $derived(getStyling('privateFilterIsOn', row, choice));
     
-    let fullHeight = $derived((!row.isEditModeOn || !bCreatorMode) && objectStyle.objectHeight && !isSearch);
+    let fullHeight = $derived(!row.isEditModeOn && objectStyle.objectHeight && !isSearch);
     let isEnabled = $derived.by(() => {
         return choice.isActive || checkRequirements(choice.requireds);
     });

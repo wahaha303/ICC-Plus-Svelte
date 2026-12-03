@@ -223,6 +223,12 @@
     }];
     const changelogList = [{
         open: true,
+        title: `v2.11.1 / ${getDate('2026-12-03T15:00:00Z')}`,
+        text: `<span style="color: green">Row</span>
+        - Fixed issue where Deselect choices when row requirement not met option did not work properly.
+        `
+    }, {
+        open: false,
         title: `v2.11.0 / ${getDate('2026-12-03T14:00:00Z')}`,
         text: `<span style="color: green">Choice</span>
         - Added option to display pre-discount score value with strikethrough.

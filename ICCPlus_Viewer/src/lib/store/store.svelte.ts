@@ -7,7 +7,7 @@ import { DISABLED, INACTIVE, ACTIVE, FULL, SUBTRACT, ADD, NUMBER, POINT, GROUP, 
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { tick } from 'svelte';
 import z from 'zod';
-export const appVersion = '2.11.0';
+export const appVersion = '2.11.1';
 export const filterStyling = {
     selFilterBlurIsOn: false,
     selFilterBlur: 0,

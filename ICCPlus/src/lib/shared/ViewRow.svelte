@@ -1,61 +1,35 @@
-<div class="row gx-0 row-{row.id} row-header row-{row.id}-header row-header-{row.id}{backgroundStyle.isRowBackgroundOverlay ? ' bg-overlay' : ''}" style={row.title !== '' ? rowBackground : ''}>
-    {#if row.template >= 4 || row.template === 1 || (app.minimizeTemplate && windowWidth <= app.smallerScreenPx)}
-        <div class="col-12 m-0 p-0">
-            {#if (row.template === 1 || (app.minimizeTemplate && windowWidth <= app.smallerScreenPx))}
-                {#if row.isButtonRow}
-                    <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
-                        <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
-                    </Button>
-                {:else if row.image}
-                    {#if row.imageSourceTooltip}
-                        <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {:else}
-                        <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+{#if isEnabled}
+    <div class="row gx-0 row-{row.id} row-header row-{row.id}-header row-header-{row.id}{backgroundStyle.isRowBackgroundOverlay ? ' bg-overlay' : ''}" style={row.title !== '' ? rowBackground : ''}>
+        {#if row.template >= 4 || row.template === 1 || (app.minimizeTemplate && windowWidth <= app.smallerScreenPx)}
+            <div class="col-12 m-0 p-0">
+                {#if (row.template === 1 || (app.minimizeTemplate && windowWidth <= app.smallerScreenPx))}
+                    {#if row.isButtonRow}
+                        <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
+                            <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
+                        </Button>
+                    {:else if row.image}
+                        {#if row.imageSourceTooltip}
+                            <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {:else}
+                            <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {/if}
                     {/if}
                 {/if}
-            {/if}
-            {#if row.title !== ''}
-                {#key rowTitleKey}<h2 class="mb-0" style={rowTitle}>{@html DOMPurify.sanitize(rowTitleKey, sanitizeArg)}</h2>{/key}
-            {/if}
-            {#if row.template === 5 && (!app.minimizeTemplate || windowWidth > app.smallerScreenPx)}
-                {#if row.isButtonRow}
-                    <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
-                        <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
-                    </Button>
-                {:else if row.image}
-                    {#if row.imageSourceTooltip}
-                        <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {:else}
-                        <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {/if}
-                {/if}
-            {/if}
-            {#if row.titleText !== ''}
-                {#key rowTextKey}
-                    <p class="mb-0" style={rowText}>
-                        {@html DOMPurify.sanitize(rowTextKey, sanitizeArg)}
-                    </p>
-                {/key}
-            {/if}
-            {#if row.template === 4 && (!app.minimizeTemplate || windowWidth > app.smallerScreenPx)}
-                {#if row.isButtonRow}
-                    <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
-                        <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
-                    </Button>
-                {:else if row.image}
-                    {#if row.imageSourceTooltip}
-                        <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {:else}
-                        <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {/if}
-                {/if}
-            {/if}
-        </div>
-    {:else}
-        {#if row.template === 2}
-            <div class="col p-0 text-center" style="max-width: {100 - rowImageBoxWidth}%">
                 {#if row.title !== ''}
                     {#key rowTitleKey}<h2 class="mb-0" style={rowTitle}>{@html DOMPurify.sanitize(rowTitleKey, sanitizeArg)}</h2>{/key}
+                {/if}
+                {#if row.template === 5 && (!app.minimizeTemplate || windowWidth > app.smallerScreenPx)}
+                    {#if row.isButtonRow}
+                        <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
+                            <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
+                        </Button>
+                    {:else if row.image}
+                        {#if row.imageSourceTooltip}
+                            <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {:else}
+                            <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {/if}
+                    {/if}
                 {/if}
                 {#if row.titleText !== ''}
                     {#key rowTextKey}
@@ -64,49 +38,77 @@
                         </p>
                     {/key}
                 {/if}
-            </div>
-            <div class="col p-0 text-center" style="max-width: {rowImageBoxWidth}%">
-                {#if row.isButtonRow}
-                    <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
-                        <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
-                    </Button>
-                {:else if row.image}
-                    {#if row.imageSourceTooltip}
-                        <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {:else}
-                        <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                {#if row.template === 4 && (!app.minimizeTemplate || windowWidth > app.smallerScreenPx)}
+                    {#if row.isButtonRow}
+                        <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
+                            <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
+                        </Button>
+                    {:else if row.image}
+                        {#if row.imageSourceTooltip}
+                            <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {:else}
+                            <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {/if}
                     {/if}
                 {/if}
             </div>
-        {:else if row.template === 3}
-            <div class="col p-0 text-center" style="max-width: {rowImageBoxWidth}%">
-                {#if row.isButtonRow}
-                    <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
-                        <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
-                    </Button>
-                {:else if row.image}
-                    {#if row.imageSourceTooltip}
-                        <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
-                    {:else}
-                        <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+        {:else}
+            {#if row.template === 2}
+                <div class="col p-0 text-center" style="max-width: {100 - rowImageBoxWidth}%">
+                    {#if row.title !== ''}
+                        {#key rowTitleKey}<h2 class="mb-0" style={rowTitle}>{@html DOMPurify.sanitize(rowTitleKey, sanitizeArg)}</h2>{/key}
                     {/if}
-                {/if}
-            </div>
-            <div class="col p-0 text-center" style="max-width: {100 - rowImageBoxWidth}%">
-                {#if row.title !== ''}
-                    {#key rowTitleKey}<h2 class="mb-0" style={rowTitle}>{@html DOMPurify.sanitize(rowTitleKey, sanitizeArg)}</h2>{/key}
-                {/if}
-                {#if row.titleText !== ''}
-                    {#key rowTextKey}
-                        <p class="mb-0" style={rowText}>
-                            {@html DOMPurify.sanitize(rowTextKey, sanitizeArg)}
-                        </p>
-                    {/key}
-                {/if}
-            </div>
+                    {#if row.titleText !== ''}
+                        {#key rowTextKey}
+                            <p class="mb-0" style={rowText}>
+                                {@html DOMPurify.sanitize(rowTextKey, sanitizeArg)}
+                            </p>
+                        {/key}
+                    {/if}
+                </div>
+                <div class="col p-0 text-center" style="max-width: {rowImageBoxWidth}%">
+                    {#if row.isButtonRow}
+                        <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
+                            <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
+                        </Button>
+                    {:else if row.image}
+                        {#if row.imageSourceTooltip}
+                            <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {:else}
+                            <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {/if}
+                    {/if}
+                </div>
+            {:else if row.template === 3}
+                <div class="col p-0 text-center" style="max-width: {rowImageBoxWidth}%">
+                    {#if row.isButtonRow}
+                        <Button class="row-button" onclickcapture={buttonActivate} disabled={!row.buttonType && (typeof row.buttonId !== 'undefined' && activatedMap.has(row.buttonId)) || isButtonPressable} style={rowButton} variant="raised" >
+                            <Label>{@html typeof row.buttonText !== 'undefined' ? row.buttonText : 'Click'}</Label>
+                        </Button>
+                    {:else if row.image}
+                        {#if row.imageSourceTooltip}
+                            <img use:tooltip={row.imageSourceTooltip} oncontextmenu={copyTooltip} src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {:else}
+                            <img src={row.image} style={rowImage} alt="" loading={preloadImages ? 'eager' : 'lazy'}>
+                        {/if}
+                    {/if}
+                </div>
+                <div class="col p-0 text-center" style="max-width: {100 - rowImageBoxWidth}%">
+                    {#if row.title !== ''}
+                        {#key rowTitleKey}<h2 class="mb-0" style={rowTitle}>{@html DOMPurify.sanitize(rowTitleKey, sanitizeArg)}</h2>{/key}
+                    {/if}
+                    {#if row.titleText !== ''}
+                        {#key rowTextKey}
+                            <p class="mb-0" style={rowText}>
+                                {@html DOMPurify.sanitize(rowTextKey, sanitizeArg)}
+                            </p>
+                        {/key}
+                    {/if}
+                </div>
+            {/if}
         {/if}
-    {/if}
-</div>
+    </div>
+{/if}
 
 <script lang="ts">
     import Button, { Label } from '@smui/button';
