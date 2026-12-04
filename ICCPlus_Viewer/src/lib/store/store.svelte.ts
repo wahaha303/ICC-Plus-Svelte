@@ -1,5 +1,5 @@
 import { get, readable, writable } from 'svelte/store';
-import { type App, type RowDesignGroup, type ObjectDesignGroup, type Group, type Row, type Choice, type PointType, type GlobalRequirement, type Word, type Variable, type Requireds, type Score, type ActivatedMap, type ChoiceMap, type BgmPlayer, type SaveSlot, type Discount, type TempScore, type DlgVariables, type SnackBarVariables, type Addon, type ViewerSetting, type ExprNode, type MusicPlayer, type ChoiceOptions, type WordDialog, type ImgDialog, type SelectableAddon, type MDObject, type LastPages, type SoundEffect, type PendingForcedDeselect, type PendingForcedSelection, type ImageExportFailure } from './types';
+import { type App, type RowDesignGroup, type ObjectDesignGroup, type Group, type Row, type Choice, type PointType, type GlobalRequirement, type Word, type Variable, type Requireds, type Score, type ActivatedMap, type ChoiceMap, type BgmPlayer, type SaveSlot, type Discount, type TempScore, type DlgVariables, type SnackBarVariables, type Addon, type ViewerSetting, type ExprNode, type MusicPlayer, type ChoiceOptions, type WordDialog, type ImgDialog, type SelectableAddon, type MDObject, type LastPages, type SoundEffect, type PendingForcedDeselect, type PendingForcedSelection, type ImageExportFailure, type MoreReq } from './types';
 import canvasSize from '$lib/utils/canvas-size.esm.min.js';
 import { toBlob } from 'html-to-image';
 import { evaluate } from '@antv/expr';
@@ -7,7 +7,7 @@ import { DISABLED, INACTIVE, ACTIVE, FULL, SUBTRACT, ADD, NUMBER, POINT, GROUP, 
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { tick } from 'svelte';
 import z from 'zod';
-export const appVersion = '2.11.1';
+export const appVersion = '2.11.2';
 export const filterStyling = {
     selFilterBlurIsOn: false,
     selFilterBlur: 0,
@@ -1373,6 +1373,7 @@ export function getChoiceLabel(str: string) {
     }
     return '';
 }
+
 function getReqText(req: Requireds): string {
     switch (req.type) {
         case 'id': {
@@ -1382,13 +1383,6 @@ function getReqText(req: Requireds): string {
                 const thisChoice = cMap.choice;
 
                 return `${id.length > 1 ? `${id[1]} ` : ''}${thisChoice.title}`;
-            }
-            break;
-        }
-        case 'points': {
-            const thisPoint = pointTypeMap.get(req.reqId);
-            if (typeof thisPoint !== 'undefined') {
-                return `${req.reqPoints} ${thisPoint.name}`;
             }
             break;
         }
@@ -1405,9 +1399,32 @@ function getReqText(req: Requireds): string {
                 return `${typeof req.orNum !== 'undefined' ? `${req.orNum} ${app.defaultOrReq}` : `1 ${app.defaultOrReq}`} ${val.join(', ')}`;
             }
         }
-        case 'selFromGroups': {
-            if (typeof req.selGroups !== 'undefined') {
-                const val = [];
+        case 'points': {
+            const point = pointTypeMap.get(req.reqId);
+            if (typeof point !== 'undefined') {
+                const current: number | ExprNode = getMoreValue(req.reqPoints, req.more);
+                const result = evaluateNode(current);
+
+                return `${result} ${point.name}`;
+            }
+            break;
+        }
+        case 'choice': {
+            const cMap = choiceMap.get(req.reqId);
+
+            if (typeof cMap !== 'undefined') {
+                const current: number | ExprNode = getMoreValue(req.reqPoints, req.more);
+                const result = evaluateNode(current);
+
+                return `${result} ${cMap.choice.title}`;
+            }
+            break;
+        }
+        case 'selFromGroups':
+        case 'selFromRows': {
+            const val = [];
+
+            if (req.type === 'selFromGroups' && typeof req.selGroups !== 'undefined') {
                 for (let i = 0; i < req.selGroups.length; i++) {
                     const id = req.selGroups[i];
                     const thisGroup = groupMap.get(id);
@@ -1415,16 +1432,7 @@ function getReqText(req: Requireds): string {
                         val.push(thisGroup.name);
                     }
                 }
-                if (app.orderSelReqText === '1') {
-                    return `${val.join(', ')} ${app.defaultOrReq} ${req.selNum}`;
-                } else {
-                    return `${req.selNum} ${app.defaultOrReq} ${val.join(', ')}`;
-                }
-            }
-        }
-        case 'selFromRows': {
-            if (typeof req.selRows !== 'undefined') {
-                const val = [];
+            } else if (req.type === 'selFromRows' && typeof req.selRows !== 'undefined') {
                 for (let i = 0; i < req.selRows.length; i++) {
                     const id = req.selRows[i];
                     const thisRow = rowMap.get(id);
@@ -1432,18 +1440,25 @@ function getReqText(req: Requireds): string {
                         val.push(thisRow.title);
                     }
                 }
-                if (app.orderSelReqText === '1') {
-                    return `${val.join(', ')} ${app.defaultOrReq} ${req.selNum}`;
-                } else {
-                    return `${req.selNum} ${app.defaultOrReq} ${val.join(', ')}`;
-                }
+            }
+
+            const current: number | ExprNode = getMoreValue(req.reqPoints, req.more);
+            const result = evaluateNode(current);
+
+            if (app.orderSelReqText === '1') {
+                return `${val.join(', ')} ${app.defaultOrReq} ${result}`;
+            } else {
+                return `${result} ${app.defaultOrReq} ${val.join(', ')}`;
             }
         }
         case 'selFromWhole': {
+            const current: number | ExprNode = getMoreValue(req.reqPoints, req.more);
+            const result = evaluateNode(current);
+
             if (app.orderSelReqText === '1') {
-                return `${app.defaultOrReq} ${req.selNum}`;
+                return `${app.defaultOrReq} ${result}`;
             } else {
-                return `${req.selNum} ${app.defaultOrReq}`;
+                return `${result} ${app.defaultOrReq}`;
             }
         }
     }
@@ -1744,6 +1759,61 @@ function evaluateNode(node: number | string | ExprNode): number {
     }
 }
 
+function getMoreValue(target: number, moreReq?: MoreReq[], aMap: SvelteMap<string, ActivatedMap> = activatedMap) {
+    let current: number | ExprNode = target;
+
+    if (moreReq) {
+        for (let i = 0; i < moreReq.length; i++) {
+            let temp = 0;
+            const more = moreReq[i];
+            const operator = more.operator || '1';
+            const priority = getPriority(operator, more.priority);
+            if (more.cmpType === NUMBER && typeof more.points !== 'undefined') {
+                temp = more.points;
+            } else if (more.cmpType === POINT && typeof more.id !== 'undefined') {
+                const point = pointTypeMap.get(more.id);
+
+                if (typeof point !== 'undefined') temp = point.startingSum;
+            } else if (more.cmpType === CHOICE && typeof more.id !== 'undefined') {
+                const cMap = choiceMap.get(more.id);
+
+                if (typeof cMap !== 'undefined') {
+                    const choice = cMap.choice;
+
+                    temp = choice.isSelectableMultiple && choice.isMultipleUseVariable ? choice.multipleUseVariable : Number(choice.isActive);
+                }
+            } else if (more.cmpType === GROUP && typeof more.selTargets !== 'undefined') {
+                for (let i = 0; i < more.selTargets.length; i++) {
+                    const group = groupMap.get(more.selTargets[i]);
+                    if (typeof group !== 'undefined') {
+                        const groupElements = group.elements;
+                        for (let j = 0; j < groupElements.length; j++) {
+                            if (aMap.has(groupElements[j])) temp += 1;
+                        }
+                    }
+                }
+            } else if (more.cmpType === ROW && typeof more.selTargets !== 'undefined') {
+                for (let i = 0; i < more.selTargets.length; i++) {
+                    const row = rowMap.get(more.selTargets[i]);
+                    if (typeof row !== 'undefined') {
+                        temp += row.currentChoices;
+                    }
+                }
+            }
+
+            const node: ExprNode = { left: current, operator, right: temp, priority };
+
+            if (typeof current !== 'number' && priority < current.priority) {
+                current = { left: current.left, operator: current.operator, right: { left: current.right, operator, right: temp, priority }, priority: current.priority };
+            } else {
+                current = node;
+            }
+        }
+    }
+
+    return current;
+}
+
 export function checkReq(req: Requireds, aMap: SvelteMap<string, ActivatedMap> = activatedMap) {
     if (req.required) {
         switch (req.type) {
@@ -1818,57 +1888,7 @@ export function checkReq(req: Requireds, aMap: SvelteMap<string, ActivatedMap> =
                     }
                 }
 
-                let current: number | ExprNode = target;
-
-                if (req.more) {
-                    for (let i = 0; i < req.more.length; i++) {
-                        let temp = 0;
-                        const more = req.more[i];
-                        const operator = more.operator || '1';
-                        const priority = getPriority(operator, more.priority);
-                        if (more.cmpType === NUMBER && typeof more.points !== 'undefined') {
-                            temp = more.points;
-                        } else if (more.cmpType === POINT && typeof more.id !== 'undefined') {
-                            const point = pointTypeMap.get(more.id);
-
-                            if (typeof point !== 'undefined') temp = point.startingSum;
-                        } else if (more.cmpType === CHOICE && typeof more.id !== 'undefined') {
-                            const cMap = choiceMap.get(more.id);
-
-                            if (typeof cMap !== 'undefined') {
-                                const choice = cMap.choice;
-
-                                temp = choice.isSelectableMultiple && choice.isMultipleUseVariable ? choice.multipleUseVariable : Number(choice.isActive);
-                            }
-                        } else if (more.cmpType === GROUP && typeof more.selTargets !== 'undefined') {
-                            for (let i = 0; i < more.selTargets.length; i++) {
-                                const group = groupMap.get(more.selTargets[i]);
-                                if (typeof group !== 'undefined') {
-                                    const groupElements = group.elements;
-                                    for (let j = 0; j < groupElements.length; j++) {
-                                        if (aMap.has(groupElements[j])) temp += 1;
-                                    }
-                                }
-                            }
-                        } else if (more.cmpType === ROW && typeof more.selTargets !== 'undefined') {
-                            for (let i = 0; i < more.selTargets.length; i++) {
-                                const row = rowMap.get(more.selTargets[i]);
-                                if (typeof row !== 'undefined') {
-                                    temp += row.currentChoices;
-                                }
-                            }
-                        }
-
-                        const node: ExprNode = { left: current, operator, right: temp, priority };
-
-                        if (typeof current !== 'number' && priority < current.priority) {
-                            current = { left: current.left, operator: current.operator, right: { left: current.right, operator, right: temp, priority }, priority: current.priority };
-                        } else {
-                            current = node;
-                        }
-                    }
-                }
-
+                const current: number | ExprNode = getMoreValue(target, req.more, aMap);
                 const result = evaluateNode(current);
 
                 switch (req.operator) {
@@ -10154,6 +10174,10 @@ export function migrateReq(req: Requireds, oldVersion: string | null = '1.18.9')
                     '3': '4',
                     '4': '6'
                 };
+
+                if (typeof req.selNum !== 'undefined') {
+                    req.reqPoints = req.selNum;
+                }
 
                 if (typeof cReq.selFromOperators !== 'undefined') {
                     cReq.operator = operatorMap[cReq.selFromOperators];
