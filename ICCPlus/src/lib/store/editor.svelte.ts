@@ -460,7 +460,7 @@ function importRequirement(req: Requireds) {
             const orReq = req.orRequireds[i];
             const newId = idMaps.get(orReq.reqId);
             if (typeof newId !== 'undefined') {
-                req.reqId = newId;
+                orReq.reqId = newId;
             }
         }
     }
@@ -469,7 +469,7 @@ function importRequirement(req: Requireds) {
             const innerReq = req.requireds[i];
             const newId = idMaps.get(innerReq.reqId);
             if (typeof newId !== 'undefined') {
-                req.reqId = newId;
+                innerReq.reqId = newId;
             }
         }
     }
@@ -1235,35 +1235,6 @@ export function pasteObject(row: Row, num: number) {
             }
             delete score.setValue;
             deleteDiscount(score);
-        }
-
-        for (let i = 0; i < clone.addons.length; i++) {
-            const addon = clone.addons[i];
-
-            addon.parentId = clone.id;
-            if (addon.isSelectable) {
-                addon.isActive = false;
-                delete addon.forcedActivated;
-                delete addon.appliedDisChoices;
-                addon.id = generateId(0, 4, 'addon');
-
-                if (addon.scores) {
-                    for (let j = 0; j < addon.scores.length; j++) {
-                        const score = addon.scores[j];
-
-                        score.idx = generateId(0, 5, 's');
-                        scoreSet.add(score.idx);
-                        if (addon.isSelectableMultiple) {
-                            delete score.isActiveMul;
-                            delete score.isActiveMulMinus;
-                        } else {
-                            delete score.isActive;
-                        }
-                        delete score.setValue;
-                        deleteDiscount(score);
-                    }
-                }
-            }
         }
 
         if (clone.backpackBtnRequirement) {

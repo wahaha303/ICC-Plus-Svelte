@@ -7,7 +7,7 @@ import { DISABLED, INACTIVE, ACTIVE, FULL, SUBTRACT, ADD, NUMBER, POINT, GROUP, 
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { tick } from 'svelte';
 import z from 'zod';
-export const appVersion = '2.11.2';
+export const appVersion = '2.11.3';
 export const filterStyling = {
     selFilterBlurIsOn: false,
     selFilterBlur: 0,
@@ -10175,8 +10175,8 @@ export function migrateReq(req: Requireds, oldVersion: string | null = '1.18.9')
                     '4': '6'
                 };
 
-                if (typeof req.selNum !== 'undefined') {
-                    req.reqPoints = req.selNum;
+                if (typeof cReq.selNum !== 'undefined') {
+                    cReq.reqPoints = cReq.selNum;
                 }
 
                 if (typeof cReq.selFromOperators !== 'undefined') {

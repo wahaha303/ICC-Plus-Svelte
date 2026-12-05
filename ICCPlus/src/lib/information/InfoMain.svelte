@@ -223,6 +223,12 @@
     }];
     const changelogList = [{
         open: true,
+        title: `v2.11.3 / ${getDate('2026-12-05T06:00:00Z')}`,
+        text: `<span style="color: green">Requirement</span>
+        - Fixed issue where "Selected X or more From" requirements nested within other requirements were not properly migrated from previous versions.
+        `
+    }, {
+        open: false,
         title: `v2.11.2 / ${getDate('2026-12-04T14:00:00Z')}`,
         text: `<span style="color: green">Requirement</span>
         - Fixed issue where requirements using "Selected X or more From" were not properly migrated from previous versions.

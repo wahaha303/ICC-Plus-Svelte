@@ -1,5 +1,5 @@
 import { get, readable, writable } from 'svelte/store';
-import { type App, type RowDesignGroup, type ObjectDesignGroup, type Group, type Row, type Choice, type PointType, type GlobalRequirement, type Word, type Variable, type Requireds, type Score, type ActivatedMap, type ChoiceMap, type BgmPlayer, type SaveSlot, type Discount, type TempScore, type DlgVariables, type SnackBarVariables, type Addon, type ViewerSetting, type MenuVariables, type ExprNode, type Category, type MusicPlayer, type ChoiceOptions, type WordDialog, type ImgDialog, type SelectableAddon, type MDObject, type LastPages, type SoundEffect, type PendingForcedDeselect, type PendingForcedSelection, type ImageExportFailure, type MoreReq } from './types';
+import { type App, type RowDesignGroup, type ObjectDesignGroup, type Group, type Row, type Choice, type PointType, type GlobalRequirement, type Word, type Variable, type Requireds, type Score, type ActivatedMap, type ChoiceMap, type BgmPlayer, type SaveSlot, type Discount, type TempScore, type DlgVariables, type SnackBarVariables, type Addon, type ViewerSetting, type ExprNode, type MusicPlayer, type ChoiceOptions, type WordDialog, type ImgDialog, type SelectableAddon, type MDObject, type LastPages, type SoundEffect, type PendingForcedDeselect, type PendingForcedSelection, type ImageExportFailure, type MoreReq } from './types';
 import canvasSize from '$lib/utils/canvas-size.esm.min.js';
 import { toBlob } from 'html-to-image';
 import { evaluate } from '@antv/expr';
@@ -8,7 +8,7 @@ import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { tick } from 'svelte';
 import z from 'zod';
 import { autoSave, categoryMap, cyoaAbortController, setShortcut, textFonts } from './editor.svelte';
-export const appVersion = '2.11.2';
+export const appVersion = '2.11.3';
 export const filterStyling = {
     selFilterBlurIsOn: false,
     selFilterBlur: 0,
@@ -10195,8 +10195,8 @@ export function migrateReq(req: Requireds, oldVersion: string | null = '1.18.9')
                     '4': '6'
                 };
 
-                if (typeof req.selNum !== 'undefined') {
-                    req.reqPoints = req.selNum;
+                if (typeof cReq.selNum !== 'undefined') {
+                    cReq.reqPoints = cReq.selNum;
                 }
 
                 if (typeof cReq.selFromOperators !== 'undefined') {
