@@ -249,6 +249,7 @@
         curCat = category.idx;
         virtualListEl = document.getElementById('dialog--point') as HTMLDivElement;
         $virtualizer.setOptions({
+            count: pointCount(),
             getScrollElement: () => virtualListEl,
             estimateSize: () => 680,
             measureElement: (el) => Math.max(el.getBoundingClientRect().height, 680)

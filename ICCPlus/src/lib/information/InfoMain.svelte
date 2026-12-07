@@ -223,6 +223,15 @@
     }];
     const changelogList = [{
         open: true,
+        title: `v2.11.4 / ${getDate('2026-12-07T14:00:00Z')}`,
+        text: `<span style="color: green">Requirement</span>
+        - Added title above each requirement.
+
+        <span style="color: green">Category</span>
+        - Fixed issue where scrolling was restricted to the top 6 items when opening category.
+        `
+    }, {
+        open: false,
         title: `v2.11.3 / ${getDate('2026-12-05T06:00:00Z')}`,
         text: `<span style="color: green">Requirement</span>
         - Fixed issue where "Selected X or more From" requirements nested within other requirements were not properly migrated from previous versions.

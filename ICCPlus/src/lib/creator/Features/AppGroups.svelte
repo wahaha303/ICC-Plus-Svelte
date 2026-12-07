@@ -149,6 +149,7 @@
         curCat = category.idx;
         virtualListEl = document.getElementById('dialog--group') as HTMLDivElement;
         $virtualizer.setOptions({
+            count: rowCount(),
             getScrollElement: () => virtualListEl,
             estimateSize: () => 334,
             measureElement: (el) => Math.max(el.getBoundingClientRect().height, 334)

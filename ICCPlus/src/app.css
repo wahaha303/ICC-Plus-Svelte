@@ -778,6 +778,10 @@ img {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+.req-title {
+    font-size: 1rem;
+    font-weight: 500;
+}
 #dnd-action-dragged-el {
     opacity: 0.5 !important;
     font-size: 1rem !important;

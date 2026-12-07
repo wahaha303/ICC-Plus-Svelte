@@ -1,3 +1,4 @@
+<div class="toolbar req-title justify-center py-1">{typeToTitle[required.type]}</div>
 {#if required.type === 'id' || required.type === 'word' || required.type === 'gid'}
     <Select bind:value={required.required} label="State" variant="filled" alwaysFloat={true}>
         {#each tfStates as state}
@@ -274,6 +275,18 @@
         [WORD]: 'Word ID',
         [GLOBALREQ]: 'Requirement ID',
     };
+    const typeToTitle: Record<string, string> = {
+        id: 'True / False Requirement',
+        word: 'True / False Requirement',
+        gid: 'True / False Requirement',
+        points: "Comparison Requirement",
+        choice: "Comparison Requirement",
+        selFromRows: "Comparison Requirement",
+        selFromGroups: "Comparison Requirement",
+        selFromWhole: "Comparison Requirement",
+        or: "Or Requirement",
+        custom: "Custom Requirement",
+    }
     let width = $state(0);
     let col6 = $derived.by(() => {
         if (width > 600) return 'col-6';

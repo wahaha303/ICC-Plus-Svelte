@@ -191,6 +191,7 @@
     onMount(() => {
         virtualListEl = document.getElementById('dialog--sfx') as HTMLDivElement;
         $virtualizer.setOptions({
+            count: rowCount(),
             getScrollElement: () => virtualListEl,
             estimateSize: () => 358,
             measureElement: (el) => Math.max(el.getBoundingClientRect().height + 100, 358)
