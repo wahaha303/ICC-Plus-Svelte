@@ -5940,14 +5940,16 @@ async function selectCalculateScore(localChoice: Choice | SelectableAddon, tmpSc
     for (let i = 0; i < localChoice.scores.length; i++) {
         const score = localChoice.scores[i];
         let isInactive = false;
+        // Below 0, a set flag means the minus step at this count gave its points, and pressing plus takes them back.
+        const isUndoMinus = options.isMultiple && !options.isPos;
         if (options.isMultiple) {
             if (typeof score[key] === 'undefined') score[key] = [];
-            isInactive = !score[key][options.selNum];
+            isInactive = isUndoMinus ? !!score[key][options.selNum] : !score[key][options.selNum];
         } else {
             isInactive = !score.isActive;
         }
 
-        if (checkRequirements(score.requireds) && isInactive) {
+        if ((isUndoMinus || checkRequirements(score.requireds)) && isInactive) {
             const point = pointTypeMap.get(score.id);
             if (typeof point !== 'undefined') {
                 let val = score.value;
